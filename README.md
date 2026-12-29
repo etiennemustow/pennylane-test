@@ -1,82 +1,45 @@
 # Problem statement
 
-### _It's dinner time!_ Create an application that helps users find the most relevant recipes that they can prepare with the ingredients that they have at home
+### It's dinner time!
 
-## Objective
+Create an application that helps users find relevant recipes they can prepare with ingredients they already have at home.
 
-Deliver a prototype web application to answer the above problem statement.
+## User stories
 
-__✅ Must have's__
+- As a user, I want to enter ingredients I have at home so I can discover recipes without shopping first.
+- As a user, I want recipes ranked by ingredient coverage so I can prioritize meals requiring the fewest additional ingredients.
+- As a user, I want to see missing ingredients and each recipe's ingredient list so I can decide what to make.
 
-- A back-end with Ruby on Rails (If you don't know Ruby on Rails, refer to the FAQ)
-- A SQL-compliant relational database
-- A well-thought user experience
+## Solution
 
-__🚫 Don'ts__
+What's in the Fridge? is a Ruby on Rails JSON API, React frontend, and PostgreSQL-backed recipe finder. Add ingredients from the pantry or autocomplete suggestions; results are ranked by the percentage of each recipe's ingredients available, then by the number of matched ingredients. Each result shows the missing items, time, rating, and ingredient list.
 
-- Excessive effort in styling
-- Features which don't directly answer the above statement
-- Over-engineer your prototype
+The recipe dataset contains 10,013 scraped records. Duplicate recipe titles are consolidated during import. Its records include ingredients, prep/cook times, ratings, category, author, and image, but no preparation instructions or source recipe URLs. The detail view preserves original ingredient lines and does not invent cooking steps.
 
-## Deliverable
+## Run locally
 
-- The codebase should be pushed on the current GitHub private repository.
-- 2 or 3 user stories that address the statement in your repo's `README.md`.
-- The application accessible online (a personal server, fly.io or something else).
-- Submission of the above via [this form](https://forms.gle/siH7Rezuq2V1mUJGA).
-- If you're on Mac, make sure your browser has [permission to share the screen](https://support.apple.com/en-al/guide/mac-help/mchld6aa7d23/mac).
+Requirements: Ruby 3.2+, Rails 8.1, PostgreSQL, and Node.js 20.19+.
 
+1. Install backend dependencies with `bundle install`.
+2. Create and migrate the database with `bin/rails db:create db:migrate`.
+3. Import the included dataset with `bin/rails recipes:import`.
+4. Install frontend dependencies with `cd frontend && npm install`.
+5. Start Rails with `bin/rails server` in one terminal.
+6. Start React with `cd frontend && npm run dev` in another terminal, then open the URL Vite prints (normally `http://localhost:5173`). The Vite development server proxies `/api` requests to Rails on port 3000.
 
-## Data
+The compressed source dataset is included at `data/recipes-en.json.gz`. The importer can also read uncompressed JSON with `FILE=/path/to/recipes-en.json bin/rails recipes:import` and is safe to rerun.
 
-Please start from the following dataset to perform the assignment:
-[english-language recipes](https://pennylane-interviewing-assets-20220328.s3.eu-west-1.amazonaws.com/recipes-en.json.gz) scraped from www.allrecipes.com with [recipe-scrapers](https://github.com/hhursev/recipe-scrapers)
+## API
 
-Download it with this command if the above link doesn't work:
-```sh textWrap
-wget https://pennylane-interviewing-assets-20220328.s3.eu-west-1.amazonaws.com/recipes-en.json.gz && gzip -dc recipes-en.json.gz > recipes-en.json
-```
+- `GET /api/v1/ingredients?query=tom` returns ingredient suggestions.
+- `POST /api/v1/recipes/match` accepts `{"ingredients":["tomato","rice"]}` and returns ranked matches, coverage percentages, matched ingredients, and missing ingredients.
+- `GET /api/v1/recipes` optionally accepts a `query` title search.
+- `GET /api/v1/recipes/:id` returns recipe metadata and original ingredient lines.
 
-## FAQ
+## Tests
 
-<details>
-<summary><i>I'm a back-end developer or don't know React, what do I do?</i></summary>
+Run the Rails tests with `bin/rails test`. Build the frontend with `cd frontend && npm run build`.
 
-Just make the simplest UI, style isn't important and server rendered HTML pages will do!
-</details>
+## Assignment notes
 
-<details>
-<summary><i>Can I have a time extension for the test?</i></summary>
-
-No worries, we know that unforeseen events happen, simply reach out to the recruiter you've been
-talking with to discuss this.
-</details>
-
-<details>
-<summary><i>Can I transform the dataset before seeding it in the DB</i></summary>
-
-Absolutely, feel free to post-process the dataset as needed to fit your needs.
-</details>
-
-<details>
-<summary><i>Should I rather implement option X or option Y</i></summary>
-
-That decision is up to you and part of the challenge. Please document your choice
-to be able to explain your reflexion and choice to your interviewer for the
-challenge debrief.
-</details>
-
-<details>
-<summary><i>I tried to make it available online but can't make it work</i></summary>
-
-Don't overinvest time (or money) on this if you really can't figure it out and we'll
-assess over your local version. Please make sure everything is working smoothly
-locally before your debrief interview.
-</details>
-
-<details>
-<summary><i>I don't know <b>Ruby on Rails</b></i></summary>
-
-That probably means you're applying for a managerial position, so it's fine to
-pick another language of your choice to perform this task.
-</details>
+The prototype focuses on the ingredient-to-recipe journey and intentionally omits accounts, meal planning, shopping lists, and AI features. The supplied source dataset is available at [recipes-en.json.gz](https://pennylane-interviewing-assets-20220328.s3.eu-west-1.amazonaws.com/recipes-en.json.gz).
