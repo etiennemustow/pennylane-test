@@ -12,7 +12,7 @@ Create an application that helps users find relevant recipes they can prepare wi
 
 ## Solution
 
-What's in the Fridge? is a Ruby on Rails JSON API, React frontend, and PostgreSQL-backed recipe finder. Add ingredients from the pantry or autocomplete suggestions; results are ranked by the percentage of each recipe's ingredients available, then by the number of matched ingredients. Each result shows the missing items, time, rating, and ingredient list.
+What's in the Fridge? is a Ruby on Rails JSON API, React frontend, and PostgreSQL-backed recipe finder. Add ingredients from the pantry or autocomplete suggestions; results are ranked by fewest missing ingredients, then by the number of matched ingredients. Each result shows the match percentage, missing items, time, rating, and ingredient list.
 
 The recipe dataset contains 10,013 scraped records. Duplicate recipe titles are consolidated during import. Its records include ingredients, prep/cook times, ratings, category, author, and image, but no preparation instructions or source recipe URLs. The detail view preserves original ingredient lines and does not invent cooking steps.
 

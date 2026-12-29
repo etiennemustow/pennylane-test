@@ -182,7 +182,7 @@ function App() {
                 <span className="step-label">02 / THE SHORTLIST</span>
                 <h2>{recipes ? `${recipes.length} recipes to try` : 'Your next good meal'}</h2>
               </div>
-              {recipes && <span className="sort-note">BEST MATCH FIRST <span>↘</span></span>}
+              {recipes && <span className="sort-note">FEWEST MISSING FIRST <span>↘</span></span>}
             </div>
 
             {recipes === null ? (

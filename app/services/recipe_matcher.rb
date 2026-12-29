@@ -29,11 +29,10 @@ class RecipeMatcher
         match_percentage: (matched.length * 100.0 / required.length).round,
         matched_ingredients: matched.map(&:name),
         missing_ingredients: missing.map(&:name),
-        total_ingredients: required.length,
-        sort_score: matched.length.to_f / required.length
+        total_ingredients: required.length
       }
     end.sort_by do |result|
-      [-result[:sort_score], result[:missing_ingredients].length, -result[:matched_ingredients].length, result[:title].downcase]
-    end.first(LIMIT).map { |result| result.except(:sort_score) }
+      [result[:missing_ingredients].length, -result[:matched_ingredients].length, result[:title].downcase]
+    end.first(LIMIT)
   end
 end
