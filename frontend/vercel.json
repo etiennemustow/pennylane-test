@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://pennylane-windblown-brook-1785.fly.dev/api/:path*"
+    }
+  ]
+}
