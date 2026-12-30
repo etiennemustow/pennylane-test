@@ -77,6 +77,7 @@ GEM
       uri (>= 0.13.1)
     ast (2.4.3)
     base64 (0.3.0)
+    bcrypt_pbkdf (1.1.2)
     bcrypt_pbkdf (1.1.2-arm64-darwin)
     bigdecimal (4.1.4)
     bootsnap (1.27.1)
@@ -165,6 +166,8 @@ GEM
     nio4r (2.8.1)
     nokogiri (1.19.8-arm64-darwin)
       racc (~> 1.4)
+    nokogiri (1.19.8-x86_64-linux-gnu)
+      racc (~> 1.4)
     openssl (4.1.0)
     ostruct (0.6.3)
     parallel (1.28.0)
@@ -172,6 +175,7 @@ GEM
       ast (~> 2.4.1)
       racc
     pg (1.7.1-arm64-darwin)
+    pg (1.7.1-x86_64-linux)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -284,6 +288,7 @@ GEM
       ostruct
     thor (1.5.0)
     thruster (0.1.30-arm64-darwin)
+    thruster (0.1.30-x86_64-linux)
     timeout (0.6.1)
     tsort (0.2.0)
     tzinfo (2.0.6)
@@ -301,6 +306,7 @@ GEM
 
 PLATFORMS
   arm64-darwin-25
+  x86_64-linux
 
 DEPENDENCIES
   bootsnap
