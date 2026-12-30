@@ -3,6 +3,16 @@
 # If running the rails server then create or migrate existing database
 if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
   ./bin/rails db:prepare
+  if [ "$RAILS_ENV" = "production" ]; then
+  RECIPE_COUNT=$(./bin/rails runner 'print Recipe.count')
+
+  if [ "$RECIPE_COUNT" = "0" ]; then
+    echo "Importing recipe dataset..."
+    ./bin/rails recipes:import
+  else
+    echo "Recipes already imported. Skipping."
+  fi
+fi
 fi
 
 exec "${@}"
