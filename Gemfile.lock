@@ -95,6 +95,8 @@ GEM
     debug (1.13.3)
       irb (~> 1.17)
       reline (>= 0.3.8)
+    dockerfile-rails (1.7.10)
+      rails (>= 3.0.0)
     dotenv (3.2.0)
     drb (2.3.2)
     ed25519 (1.4.0)
@@ -164,6 +166,8 @@ GEM
       logger
       openssl (>= 3.2.0)
     nio4r (2.8.1)
+    nokogiri (1.19.8-aarch64-linux-gnu)
+      racc (~> 1.4)
     nokogiri (1.19.8-arm64-darwin)
       racc (~> 1.4)
     nokogiri (1.19.8-x86_64-linux-gnu)
@@ -174,6 +178,7 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
+    pg (1.7.1-aarch64-linux)
     pg (1.7.1-arm64-darwin)
     pg (1.7.1-x86_64-linux)
     pp (0.6.4)
@@ -287,6 +292,7 @@ GEM
       net-ssh (>= 2.8.0)
       ostruct
     thor (1.5.0)
+    thruster (0.1.30-aarch64-linux)
     thruster (0.1.30-arm64-darwin)
     thruster (0.1.30-x86_64-linux)
     timeout (0.6.1)
@@ -305,6 +311,7 @@ GEM
     zeitwerk (2.8.4)
 
 PLATFORMS
+  aarch64-linux
   arm64-darwin-25
   x86_64-linux
 
@@ -313,6 +320,7 @@ DEPENDENCIES
   brakeman
   bundler-audit
   debug
+  dockerfile-rails (>= 1.7)
   kamal
   pg (~> 1.1)
   puma (>= 5.0)

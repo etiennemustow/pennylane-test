@@ -37,3 +37,7 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+/frontend/node_modules
+/frontend/dist
+/__MACOSX

@@ -9,3 +9,6 @@
 .DS_Store
 .env
 config/master.key
+.neon
+node_modules/
+.env.local

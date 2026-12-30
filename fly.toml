@@ -1,0 +1,31 @@
+# fly.toml app configuration file generated for pennylane-windblown-brook-1785 on 2026-12-30T15:00:20Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'pennylane-windblown-brook-1785'
+primary_region = 'lhr'
+console_command = '/rails/bin/rails console'
+
+[build]
+[deploy]
+  release_command = './bin/rails db:prepare'
+
+[env]
+  PORT = '8080'
+
+[processes]
+  app = './bin/rails server'
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 2
+  memory = "512mb"
